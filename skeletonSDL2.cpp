@@ -14,7 +14,7 @@ using glm::dot;
 
 // ----------------------------------------------------------------------------
 // GLOBAL VARIABLES
-//Hejsan
+
 const int SCREEN_WIDTH = 500;
 const int SCREEN_HEIGHT = 500;
 vector <Triangle> triangles;
@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
 	}
 	return 0;
 }
-// hejsan
+
 void Update(void)
 {
 	// Compute frame time:
@@ -199,7 +199,7 @@ void DrawSSAA()
 	}
 	sdlAux->render();
 }
-//Victor hej
+
 
 // Global variables for TAA
 std::vector<vec3> currentFramebuffer(SCREEN_WIDTH* SCREEN_HEIGHT);
