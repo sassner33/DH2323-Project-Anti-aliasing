@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Willi\OneDrive\Dokument\GitHub\DH2323-Project\SkeletonSDL2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Willi\OneDrive\Dokument\GitHub\DH2323-Project\SDL2Auxiliary\SDL2Auxiliary.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Willi\OneDrive\Dokument\GitHub\DH2323-Project\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{9639FA4D-EBCA-3B41-ABBB-556D7E533DE9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
