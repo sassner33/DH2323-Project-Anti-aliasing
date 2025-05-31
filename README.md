@@ -8,7 +8,7 @@ In this project we will experiment with different antialiasing methods and add t
 
 ## History
 
-### Added TAA to the Lab (Temporal Anti-aliasing)
+### Added TAA to the Lab (Temporal anti-aliasing)
 TAA was a bit harder to figure out how and where to implement. We found some research papers to help guide us right, but writing the code was the trickiest part.
 
 TAA is a method that uses previous frames to blend and stabilise the image. 
@@ -19,9 +19,8 @@ This method is mostly used in moving scenes as we focus more on frames instead o
 Once again, getting help from ChatGPT to know what we could have done better, they mention that instead of using alpha we could clamp the colors instead, as well as using motion vector for smoother frames while moving (not really what we were after but something extra that could be added).
 
 #### Images and code
-
+**No anti-aliasing** vs **Temporal anti-aliasing**
 ![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
-
 ![Resulting image of TAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/TAAresult.png)
 
 The code is written mostly by us, except the halton function, which we found online.
@@ -86,7 +85,7 @@ void DrawTAA() {
 ```
 
 
-### Added SSAA to the Lab (Supersample Anti-aliasing)
+### Added SSAA to the Lab (Supersample anti-aliasing)
 Firstly we had to figure out how we were going to add SSAA to the already made lab code. Based on our research we made, the method primarily checks a sample size of rays in pixels and averages out the color between them.
 By playing around ourselves with the code, we made a anti-aliasing method that could be classified as SSAA.
 
@@ -94,9 +93,8 @@ As we made it ourselves it is not completly optimized, but with some help from C
 Most likely if you would expand on this function, you would apply parallelization by using multi-threading but as we don't want to dive too deep into this we left it as is!
 
 #### Images and code
-
+**No anti-aliasing** vs **Super-sample anti-aliasing**
 ![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
-
 ![Resulting image of SSAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/SSAAresult.png)
 
 ```c++
