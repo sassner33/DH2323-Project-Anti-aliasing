@@ -16,8 +16,8 @@ So instead of SSAA where we check a sample pixel grid all the time, we instead c
 A framebuffer is also created to help smooth the image overtime. We realized that while the anti-aliasing worked, and more effectively than SSAA, it did come with the cost of less image sharpness, most likely due to the jitter offsets.
 This method is mostly used in moving scenes as we focus more on frames instead of just the rays. It is also cheaper method computionally as we only check one ray per pixel instead of the four in SSAA.
 
-The code is based on the concepts in this research paper: [LINK](https://doi.org/10.1111/cgf.14018)
 The code is written mostly by us, except the halton function, which we found online.
+The code is based on the concepts in this research paper: [LINK](https://doi.org/10.1111/cgf.14018)
 ```c++
 // global variables for TAA
 std::vector<vec3> currentFramebuffer(SCREEN_WIDTH* SCREEN_HEIGHT);
