@@ -20,6 +20,7 @@ Once again, getting help from ChatGPT to know what we could have done better, th
 
 #### Images and code
 **No anti-aliasing** vs **Temporal anti-aliasing**
+
 ![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
 ![Resulting image of TAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/TAAresult.png)
 
@@ -94,6 +95,7 @@ Most likely if you would expand on this function, you would apply parallelizatio
 
 #### Images and code
 **No anti-aliasing** vs **Super-sample anti-aliasing**
+
 ![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
 ![Resulting image of SSAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/SSAAresult.png)
 
