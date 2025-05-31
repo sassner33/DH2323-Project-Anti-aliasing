@@ -20,9 +20,9 @@ Once again, getting help from ChatGPT to know what we could have done better, th
 
 #### Images and code
 
-[Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
+![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
 
-[Resulting image of TAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/TAAresult.png)
+![Resulting image of TAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/TAAresult.png)
 
 The code is written mostly by us, except the halton function, which we found online.
 The code is based on the concepts in this research paper: [LINK](https://doi.org/10.1111/cgf.14018)
@@ -95,9 +95,9 @@ Most likely if you would expand on this function, you would apply parallelizatio
 
 #### Images and code
 
-[Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
+![Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
 
-[Resulting image of SSAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/SSAAresult.png)
+![Resulting image of SSAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/SSAAresult.png)
 
 ```c++
 void DrawSSAA()
