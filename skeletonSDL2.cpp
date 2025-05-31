@@ -5,6 +5,7 @@
 #include "TestModel.h"
 #include <algorithm>
 #include <cmath>
+#include <fstream>
 
 using namespace std;
 using glm::vec3;
@@ -62,8 +63,8 @@ int main(int argc, char* argv[])
 	{
 		Update();
 		//Draw();
-		//DrawSSAA();
-		DrawTAA();
+		DrawSSAA();
+		//DrawTAA();
 	}
 	return 0;
 }
@@ -74,6 +75,8 @@ void Update(void)
 	int t2 = SDL_GetTicks();
 	float dt = float(t2 - t);
 	t = t2;
+	//std::ofstream outFile("render_times-TAA.txt", std::ios_base::app); // from chatgpt
+	//outFile << "Render time: " << dt << " ms." << std::endl;
 	cout << "Render time: " << dt << " ms." << endl;
 
 	const Uint8* keystate = SDL_GetKeyboardState(NULL);
@@ -173,7 +176,7 @@ void DrawSSAA()
 		for (int x = 0; x < SCREEN_WIDTH; ++x)
 		{
 			vec3 pixelColor(0.0f);
-
+			// Loopign over each subpixel sample
 			for (int i = 0; i < N_SAMPLES; ++i)
 			{
 				float dx = sample_offsets[i][0];
@@ -192,7 +195,7 @@ void DrawSSAA()
 					pixelColor += color;
 				}
 			}
-			// averaging
+			// averaging to compute final color
 			pixelColor /= float(N_SAMPLES);
 			sdlAux->putPixel(x, y, pixelColor);
 		}
@@ -201,7 +204,7 @@ void DrawSSAA()
 }
 
 
-// Global variables for TAA
+// global variables for TAA
 std::vector<vec3> currentFramebuffer(SCREEN_WIDTH* SCREEN_HEIGHT);
 std::vector<vec3> previousFramebuffer(SCREEN_WIDTH* SCREEN_HEIGHT, vec3(0.0f));
 int frameCount = 0;
@@ -222,18 +225,18 @@ float Halton(int b, int index) {
 void DrawTAA() {
 	sdlAux->clearPixels();
 
-	// Generating jitter offsets using Halton sequence
+	// Generating jitter offsets using the Halton sequence from wayline
 	float jitterX = (Halton(2, frameCount) - 0.5f);
 	float jitterY = (Halton(3, frameCount) - 0.5f);
 
 	for (int y = 0; y < SCREEN_HEIGHT; ++y) {
 		for (int x = 0; x < SCREEN_WIDTH; ++x) {
-			// Applying jitter to pixel coordinates
+			// Applying jitter to current pixel
 			float px = x + jitterX;
 			float py = y + jitterY;
 
 			vec3 d(px - SCREEN_WIDTH * 0.5f, py - SCREEN_HEIGHT * 0.5f, focalLength);
-			d = R * d;
+			d = R * d; // applying rotation
 
 			Intersection closestIntersection;
 			bool intersection = ClosestIntersection(cameraPos, d, triangles, closestIntersection);
@@ -243,7 +246,7 @@ void DrawTAA() {
 				vec3 directLight = DirectLight(closestIntersection);
 				color = triangles[closestIntersection.triangleIndex].color * (directLight + indirectLight);
 			}
-			// Temporal accumulation
+			// temporal accumulation (blending the current color with the history color for a smoother image)
 			int index = y * SCREEN_WIDTH + x;
 			vec3 historyColor = previousFramebuffer[index];
 			vec3 accumulatedColor = alpha * color + (1.0f - alpha) * historyColor; // Equation 2 from Yang, L., Liu, S. and Salvi, M. (2020)
@@ -252,7 +255,7 @@ void DrawTAA() {
 			sdlAux->putPixel(x, y, accumulatedColor);
 		}
 	}
-	// Swap framebuffers, increasingly brighter
+	// Swap framebuffers
 	previousFramebuffer = currentFramebuffer;
 	frameCount++;
 	sdlAux->render();
