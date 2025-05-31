@@ -16,6 +16,14 @@ So instead of SSAA where we check a sample pixel grid all the time, we instead c
 A framebuffer is also created to help smooth the image overtime. We realized that while the anti-aliasing worked, and more effectively than SSAA, it did come with the cost of less image sharpness, most likely due to the jitter offsets.
 This method is mostly used in moving scenes as we focus more on frames instead of just the rays. It is also cheaper method computionally as we only check one ray per pixel instead of the four in SSAA.
 
+Once again, getting help from ChatGPT to know what we could have done better, they mention that instead of using alpha we could clamp the colors instead, as well as using motion vector for smoother frames while moving (not really what we were after but something extra that could be added).
+
+#### Images and code
+
+[Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
+
+[Resulting image of TAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/TAAresult.png)
+
 The code is written mostly by us, except the halton function, which we found online.
 The code is based on the concepts in this research paper: [LINK](https://doi.org/10.1111/cgf.14018)
 ```c++
@@ -84,6 +92,13 @@ By playing around ourselves with the code, we made a anti-aliasing method that c
 
 As we made it ourselves it is not completly optimized, but with some help from ChatGPT, we could find a few improvement areas. 
 Most likely if you would expand on this function, you would apply parallelization by using multi-threading but as we don't want to dive too deep into this we left it as is!
+
+#### Images and code
+
+[Resulting image of no AA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/NoAAresult.png)
+
+[Resulting image of SSAA](https://gits-15.sys.kth.se/wilsa/DH2323-Project-WSA-VIGGOHS/blob/master/Images/SSAAresult.png)
+
 ```c++
 void DrawSSAA()
 {
